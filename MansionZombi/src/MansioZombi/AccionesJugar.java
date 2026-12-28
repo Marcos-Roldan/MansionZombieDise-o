@@ -26,6 +26,7 @@ public class AccionesJugar extends javax.swing.JFrame {
     public AccionesJugar(int maxHabitaciones) { //AccionesJugar recibe el nivel de dificultad y lo guarda
         this(); 
         this.maxHabitaciones = maxHabitaciones;
+        jLabel1.setText("Habitación (MAX " + maxHabitaciones + "):"); //Pone el texto actualizado dependiendo del numero de habitaciones
     }
 
     /**

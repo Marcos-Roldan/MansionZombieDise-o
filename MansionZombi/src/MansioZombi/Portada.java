@@ -73,7 +73,7 @@ public class Portada extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        int[] habitaciones = {5, 7, 10}; //Coge el nivel puesto por el usuario y se lo pasa a AccionesJugar
+        int[] habitaciones = {5, 7, 10}; //Coge el nivel puesto por el usuario (el primero del array se asigna al primero del desplegable) y se lo pasa a AccionesJugar
         new AccionesJugar(habitaciones[jComboBox1.getSelectedIndex()]).setVisible(true); 
     }//GEN-LAST:event_jButton1ActionPerformed
 
