@@ -8,7 +8,7 @@ public class Dado {
         return (int) (Math.random() * maximo) + 1;
     }
 
-    public static int aleatorioCeroA(int limiteExclusivo) { //Numero aleatorio entre 0 y 1
+    public static int aleatorioCeroA(int limiteExclusivo) { //Numero aleatorio entre 0 incluido y el limite sin incluir
         return (int) (Math.random() * limiteExclusivo);
     } 
 }
