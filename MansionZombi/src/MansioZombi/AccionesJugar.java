@@ -20,6 +20,13 @@ public class AccionesJugar extends javax.swing.JFrame {
         setTitle("Mansión Zombie v2 - Acciones");
         setLocationRelativeTo(null);
     }
+    
+    private int maxHabitaciones;
+    
+    public AccionesJugar(int maxHabitaciones) { //AccionesJugar recibe el nivel de dificultad y lo guarda
+        this(); 
+        this.maxHabitaciones = maxHabitaciones;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
