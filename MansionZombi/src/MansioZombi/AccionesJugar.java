@@ -4,6 +4,8 @@
  */
 package MansioZombi;
 
+import MansionZombieJava.*;
+
 /**
  *
  * @author Alumno Mañana
@@ -15,10 +17,31 @@ public class AccionesJugar extends javax.swing.JFrame {
     /**
      * Creates new form AccionesJugar
      */
+    
+    private Superviviente superviviente = new Superviviente();
+    private Habitacion habitacion = new Habitacion(1);
+
+    private void actualizarVentana() {
+        jTextField7.setText(String.valueOf(superviviente.getVidaActual()));
+        jTextField3.setText(String.valueOf(superviviente.getCantidadProtecciones()));
+        jTextField5.setText(String.valueOf(superviviente.getCantidadArmas()));
+        jTextField1.setText(superviviente.isTieneBotiquin() ? "SÍ" : "NO");
+        jTextField4.setText(String.valueOf(habitacion.getIntentosBusqueda()));
+        jTextField6.setText(String.valueOf(habitacion.getNumero()));
+        jTextField2.setText(String.valueOf(habitacion.getZombiesActivos()));
+
+        boolean sinZombies = habitacion.getZombiesActivos() == 0;
+        jButton1.setEnabled(!sinZombies);
+        jButton2.setEnabled(sinZombies && superviviente.isTieneBotiquin());
+        jButton3.setEnabled(sinZombies);
+        jButton4.setEnabled(sinZombies && habitacion.getIntentosBusqueda() > 0);
+    }
+    
     public AccionesJugar() {
         initComponents();
         setTitle("Mansión Zombie v2 - Acciones");
         setLocationRelativeTo(null);
+        actualizarVentana();
     }
     
     private int maxHabitaciones;
@@ -98,36 +121,43 @@ public class AccionesJugar extends javax.swing.JFrame {
         jTextField1.setEditable(false);
         jTextField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField1.setText("NO");
+        jTextField1.setFocusable(false);
         jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 220, 40, -1));
 
         jTextField2.setEditable(false);
         jTextField2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField2.setText("1");
+        jTextField2.setFocusable(false);
         jPanel1.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 80, 40, -1));
 
         jTextField3.setEditable(false);
         jTextField3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField3.setText("0");
+        jTextField3.setFocusable(false);
         jPanel1.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, 40, -1));
 
         jTextField4.setEditable(false);
         jTextField4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField4.setText("3");
+        jTextField4.setFocusable(false);
         jPanel1.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 290, 40, -1));
 
         jTextField5.setEditable(false);
         jTextField5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField5.setText("0");
+        jTextField5.setFocusable(false);
         jPanel1.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 40, -1));
 
         jTextField6.setEditable(false);
         jTextField6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField6.setText("1");
+        jTextField6.setFocusable(false);
         jPanel1.add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 40, -1));
 
         jTextField7.setEditable(false);
         jTextField7.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextField7.setText("20");
+        jTextField7.setFocusable(false);
         jPanel1.add(jTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, 40, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
