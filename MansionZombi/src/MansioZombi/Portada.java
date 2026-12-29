@@ -59,7 +59,7 @@ public class Portada extends javax.swing.JFrame {
                 "Mansión Zombie v2 - Aviso carga",
                 JOptionPane.INFORMATION_MESSAGE);
         } else {
-            System.out.println("PArtida que haya jugado");
+            System.out.println("Partida que haya jugado");
         }
         cargarPatida++;
     }//GEN-LAST:event_jButton2ActionPerformed
