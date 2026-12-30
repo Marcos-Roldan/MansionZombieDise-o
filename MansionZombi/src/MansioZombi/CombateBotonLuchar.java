@@ -4,10 +4,8 @@
  */
 package MansioZombi;
 
-/**
- *
- * @author omega
- */
+import MansionZombieJava.*;
+
 public class CombateBotonLuchar extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CombateBotonLuchar.class.getName());
@@ -16,10 +14,32 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
      * Creates new form CombateBotonLuchar
      */
     public CombateBotonLuchar(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
+        super(parent, modal); //Llama al padre (AccionesJugar) y no puedes pulsar nada en AccionesJugar hasta que cierres el combate
+        initComponents(); //
         setTitle("Mansión Zombie v2 - Combate");
         setLocationRelativeTo(null);
+    }
+    
+    private Superviviente superviviente;
+    private Habitacion habitacion;
+    private Zombie zombie;
+    private int ronda = 1;
+
+    public CombateBotonLuchar(java.awt.Frame padre, Superviviente superviviente, Habitacion habitacion) {
+        this(padre, true); //Llama al constructor de la clase (CombateBotonLuchar)
+        this.superviviente = superviviente;
+        this.habitacion = habitacion;
+        zombie = new Zombie(habitacion.getNumero()); //Un zombie nuevo, con la fuerza de la habitación en la que estas
+        jButton1.setVisible(false);   
+        jLabel1.setVisible(false);    
+        jTextField8.setText("" + superviviente.getPuntosAtaque()); //Al ser .setText se pone "" para que lo que ponga sea 100% un String
+        jTextField9.setText("" + zombie.getPuntosAtaque());
+        actualizarVida();
+    }
+
+    private void actualizarVida() { //Se hace aparte el metodo por esto: al principio, para que se vea la vida antes de luchar, y después de cada ronda, para que se vea cuanto ha bajado.
+        jTextField10.setText("" + superviviente.getVidaActual());
+        jTextField7.setText("" + zombie.getVidaActual());
     }
 
     /**
@@ -43,9 +63,10 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         jButton1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
+        jButton3 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(700, 500));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -95,9 +116,9 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         jPanel1.add(jTextField10, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 35, 40, -1));
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton1.setText("Luchar");
+        jButton1.setText("Terminar");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 35, 110, 30));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 120, 110, 30));
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -105,13 +126,47 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 350, 330));
 
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        jButton3.setText("Luchar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 35, 110, 30));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 280, 90, 100));
+
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 700, 500));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        jTextArea1.append(">>>> RONDA: " + ronda + ".\n");
+        int dano = superviviente.atacar();
+        jTextArea1.append("> El superviviente ataca con valor " + dano + ".\n");
+        zombie.recibirDano(dano);
 
+        if (zombie.estaVivo()) {
+            dano = zombie.atacar();
+            jTextArea1.append("> El zombie ataca con valor " + dano + ".\n");
+            superviviente.recibirDano(dano);
+        }
+
+        actualizarVida();
+        ronda++;
+
+        if (!zombie.estaVivo() || superviviente.getVidaActual() == 0) {
+            if (!zombie.estaVivo()) {
+                habitacion.reducirZombie();
+                jLabel1.setText("VICTORIA");
+            } else {
+                jLabel1.setText("DERROTA");
+            }
+            jButton3.setEnabled(false);   // Luchar
+            jButton1.setVisible(true);    // Terminar
+            jLabel1.setVisible(true);
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        dispose(); //Cierra el combate y vuelve a AccionesJugar
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -153,6 +208,8 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
