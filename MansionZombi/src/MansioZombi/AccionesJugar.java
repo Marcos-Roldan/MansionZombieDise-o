@@ -174,10 +174,12 @@ public class AccionesJugar extends javax.swing.JFrame {
 
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jButton2.setText("Curarse");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 225, 110, 30));
 
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jButton3.setText("Avanzar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 315, 110, 30));
 
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
@@ -197,6 +199,14 @@ public class AccionesJugar extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         new CombateBotonLuchar(this, superviviente, habitacion).setVisible(true);
         actualizarVentana();
+
+        if (superviviente.getVidaActual() == 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Has muerto\nAhora eres parte de la mansión...",
+                "Mansión Zombie v2 - Fin de partida",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -237,6 +247,24 @@ public class AccionesJugar extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
         actualizarVentana();
     }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        //Curase
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (habitacion.getNumero() == maxHabitaciones) {
+            JOptionPane.showMessageDialog(
+                this, 
+                "¡Has sobrevivido a la mansión! ¡Enhorabuena!",
+                "Mansión Zombie v2 - Fin de partida", 
+                JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+        } else {
+            habitacion = new Habitacion(habitacion.getNumero() + 1);
+            actualizarVentana();
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
