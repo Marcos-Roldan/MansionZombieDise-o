@@ -249,14 +249,15 @@ public class AccionesJugar extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        //Curase
+        superviviente.curar();
+        actualizarVentana();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         if (habitacion.getNumero() == maxHabitaciones) {
             JOptionPane.showMessageDialog(
                 this, 
-                "¡Has sobrevivido a la mansión! ¡Enhorabuena!",
+                "¡Has sobrevivido a la mansión!\n¡Enhorabuena!",
                 "Mansión Zombie v2 - Fin de partida", 
                 JOptionPane.INFORMATION_MESSAGE);
             dispose();
