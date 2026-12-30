@@ -189,6 +189,7 @@ public class AccionesJugar extends javax.swing.JFrame {
 
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jButton5.setText("Guardar");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
         jPanel1.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 405, 110, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-2, 1, -1, 500));
@@ -266,6 +267,22 @@ public class AccionesJugar extends javax.swing.JFrame {
             actualizarVentana();
         }
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        try (java.io.DataOutputStream salida = new java.io.DataOutputStream(new java.io.FileOutputStream("partida.dat"))) {
+            salida.writeInt(maxHabitaciones);   
+            salida.writeInt(habitacion.getNumero());
+            salida.writeInt(habitacion.getIntentosBusqueda());
+            salida.writeInt(habitacion.getZombiesActivos());
+            salida.writeInt(superviviente.getVidaActual());
+            salida.writeInt(superviviente.getCantidadArmas());
+            salida.writeBoolean(superviviente.isTieneBotiquin());
+            salida.writeInt(superviviente.getCantidadProtecciones());
+            javax.swing.JOptionPane.showMessageDialog(this, "Partida guardada.");
+        } catch (java.io.IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido guardar la partida.");
+        }
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     /**
      * @param args the command line arguments
