@@ -130,6 +130,8 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         jButton3.setText("Luchar");
         jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 35, 110, 30));
+
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 280, 90, 100));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 700, 500));
@@ -155,12 +157,12 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         if (!zombie.estaVivo() || superviviente.getVidaActual() == 0) {
             if (!zombie.estaVivo()) {
                 habitacion.reducirZombie();
-                jLabel1.setText("VICTORIA");
+                jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/victoria.png")));
             } else {
-                jLabel1.setText("DERROTA");
+                jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/derrota.png")));
             }
-            jButton3.setEnabled(false);   // Luchar
-            jButton1.setVisible(true);    // Terminar
+            jButton3.setEnabled(false);   
+            jButton1.setVisible(true);    
             jLabel1.setVisible(true);
         }
     }//GEN-LAST:event_jButton3ActionPerformed

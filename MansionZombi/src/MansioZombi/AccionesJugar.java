@@ -5,6 +5,7 @@
 package MansioZombi;
 
 import MansionZombieJava.*;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -181,6 +182,7 @@ public class AccionesJugar extends javax.swing.JFrame {
 
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jButton4.setText("Buscar");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel1.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 270, 110, 30));
 
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
@@ -193,8 +195,48 @@ public class AccionesJugar extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        new CombateBotonLuchar(this, true).setVisible(true);
+        new CombateBotonLuchar(this, superviviente, habitacion).setVisible(true);
+        actualizarVentana();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        habitacion.reducirIntentos();
+        int dado = Dado.lanzar(100);
+        String mensaje;
+
+        if (dado <= 75) {
+            int ruido = Dado.lanzar(100);
+            if (ruido <= 40) {
+                mensaje = "Has hecho ruido, pero no pasa nada.";
+            } else if (ruido <= 80) {
+                habitacion.agregarZombies(1);
+                mensaje = "¡Has hecho ruido y has llamado a 1 zombie!";
+            } else {
+                habitacion.agregarZombies(2);
+                mensaje = "¡Has hecho ruido y has llamado a 2 zombies!";
+            }
+        } else if (dado <= 90) {
+            if (superviviente.isTieneBotiquin()) {
+                mensaje = "Has encontrado un botiquín, pero ya llevas uno.";
+            } else {
+                superviviente.setTieneBotiquin(true);
+                mensaje = "Has encontrado un botiquín.";
+            }
+        } else if (dado <= 95) {
+            superviviente.setCantidadProtecciones(superviviente.getCantidadProtecciones() + 1);
+            mensaje = "Has encontrado una protección.";
+        } else {
+            superviviente.setCantidadArmas(superviviente.getCantidadArmas() + 1);
+            mensaje = "Has encontrado un arma.";
+        }
+
+        JOptionPane.showMessageDialog(
+                this, 
+                mensaje,
+                "Mansión Zombie v2 - Fin de partida", 
+                JOptionPane.INFORMATION_MESSAGE);
+        actualizarVentana();
+    }//GEN-LAST:event_jButton4ActionPerformed
 
     /**
      * @param args the command line arguments
