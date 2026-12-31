@@ -256,8 +256,10 @@ public class AccionesJugar extends javax.swing.JFrame {
         habitacion.reducirIntentos();
         int dado = Dado.lanzar(100);
         String mensaje;
-
+        String titulo = "Mansión Zombie v2 - Resultado búsqueda";
+        
         if (dado <= 75) {
+            titulo = "Mansión Zombie v2 - Resultado ruido";
             int ruido = Dado.lanzar(100);
             if (ruido <= 40) {
                 mensaje = "Has hecho ruido, pero no pasa nada.";
@@ -284,9 +286,9 @@ public class AccionesJugar extends javax.swing.JFrame {
         }
 
         JOptionPane.showMessageDialog(
-                this, 
+                this,
                 mensaje,
-                "Mansión Zombie v2 - Fin de partida", 
+                titulo,
                 JOptionPane.INFORMATION_MESSAGE);
         actualizarVentana();
     }//GEN-LAST:event_jButton4ActionPerformed
