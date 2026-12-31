@@ -53,6 +53,46 @@ public class AccionesJugar extends javax.swing.JFrame {
         jLabel1.setText("Habitación (MAX " + maxHabitaciones + "):"); //Pone el texto actualizado dependiendo del numero de habitaciones
     }
 
+    public void cargarPartida() {
+        try (java.io.DataInputStream entrada = new java.io.DataInputStream(new java.io.FileInputStream("partida.dat"))) {
+            maxHabitaciones = entrada.readInt();
+            habitacion = new Habitacion(entrada.readInt()); //Creamos un new porque numero de habitacion es final
+
+            int intentos = entrada.readInt(); 
+            while (habitacion.getIntentosBusqueda() > intentos) { //Compara los intentos de busqueda de la habitacion que son 3 con los q tenia y va restando hasta llegar al numero
+               habitacion.reducirIntentos();
+            }
+
+            int zombies = entrada.readInt();
+            habitacion.reducirZombie();
+            habitacion.agregarZombies(zombies);
+
+            superviviente.setVidaActual(entrada.readInt());
+            superviviente.setCantidadArmas(entrada.readInt());
+            superviviente.setTieneBotiquin(entrada.readBoolean());
+            superviviente.setCantidadProtecciones(entrada.readInt());
+
+            jLabel1.setText("Habitación (MAX " + maxHabitaciones + "):");
+            actualizarVentana();
+        } catch (java.io.IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido cargar la partida.");
+        }
+    }
+    
+    private void guardarResultado(String resultado) {
+        String dificultad = maxHabitaciones == 5 ? "FÁCIL" : maxHabitaciones == 7 ? "MEDIO" : "DIFÍCIL";
+
+        try (java.io.PrintWriter salida = new java.io.PrintWriter(new java.io.FileWriter("historico.txt", true))) {
+            salida.println(resultado + ";" + dificultad + ";" + habitacion.getNumero() + ";"
+                    + superviviente.getVidaActual() + ";"
+                    + (superviviente.isTieneBotiquin() ? "Sí" : "No") + ";"
+                    + superviviente.getCantidadArmas() + ";"
+                    + superviviente.getCantidadProtecciones());
+        } catch (java.io.IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido guardar el resultado.");
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

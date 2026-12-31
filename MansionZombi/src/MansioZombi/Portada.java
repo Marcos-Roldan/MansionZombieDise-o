@@ -52,15 +52,18 @@ public class Portada extends javax.swing.JFrame {
     private int cargarPatida = 0;
     
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        java.io.File archivo = new java.io.File("partida.dat"); //Archivo binario
+            
+        java.io.File archivo = new java.io.File("partida.dat");
 
         if (archivo.exists()) {
-            System.out.println("Aquí cargaremos la partida");
+            AccionesJugar ventana = new AccionesJugar(5);
+            ventana.cargarPartida();
+            ventana.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(
-                this, 
+                this,
                 "No existe ningún archivo de guardado.",
-                "Mansión Zombie v2 - Aviso carga", 
+                "Mansión Zombie v2 - Aviso carga",
                 JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_jButton2ActionPerformed
