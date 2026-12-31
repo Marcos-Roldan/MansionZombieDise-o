@@ -20,6 +20,30 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
         initComponents();
         setTitle("Mansión Zombie v2 - Histórico");
         setLocationRelativeTo(null);
+        cargarTabla(); //Sin esa línea la tabla saldría vacía al abrir, y solo se rellenaría cuando cambiaras el desplegable.
+    }
+    
+    private void cargarTabla() {
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable1.getModel();
+        modelo.setRowCount(0);   // vacía la tabla
+        String filtro = jComboBox1.getSelectedItem().toString();
+
+        java.io.File archivo = new java.io.File("historico.txt");
+        if (!archivo.exists()) {
+            return;   // todavía no hay partidas
+        }
+
+        try (java.io.BufferedReader entrada = new java.io.BufferedReader(
+                new java.io.FileReader(archivo))) {
+            String linea;
+            while ((linea = entrada.readLine()) != null) {
+                if (filtro.equals("TODOS") || filtro.startsWith(linea.split(";")[0])) {
+                    modelo.addRow(linea.split(";"));
+                }
+            }
+        } catch (java.io.IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido leer el histórico.");
+        }
     }
 
     /**
@@ -44,6 +68,7 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 120, 20));
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODOS", "VICTORIAS", "DERROTAS" }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
         getContentPane().add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, 115, -1));
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -68,6 +93,10 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        cargarTabla(); //Filtra segun pone TODOS, DERROTA  o VICTORIA
+    }//GEN-LAST:event_jComboBox1ActionPerformed
 
     /**
      * @param args the command line arguments
