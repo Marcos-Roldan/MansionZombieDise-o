@@ -88,7 +88,7 @@ public class AccionesJugar extends javax.swing.JFrame {
                 + (superviviente.isTieneBotiquin() ? "Sí" : "No") + ";"
                 + superviviente.getCantidadArmas() + ";"
                 + superviviente.getCantidadProtecciones());
-            salida.newLine();   // salto de línea
+            salida.newLine();   
         } catch (java.io.IOException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido guardar el resultado.");
         }
@@ -247,6 +247,7 @@ public class AccionesJugar extends javax.swing.JFrame {
                 "Has muerto\nAhora eres parte de la mansión...",
                 "Mansión Zombie v2 - Fin de partida",
                 javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            guardarResultado("DERROTA");
             dispose();
         }
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -302,6 +303,7 @@ public class AccionesJugar extends javax.swing.JFrame {
                 "¡Has sobrevivido a la mansión!\n¡Enhorabuena!",
                 "Mansión Zombie v2 - Fin de partida", 
                 JOptionPane.INFORMATION_MESSAGE);
+            guardarResultado("VICTORIA");
             dispose();
         } else {
             habitacion = new Habitacion(habitacion.getNumero() + 1);
