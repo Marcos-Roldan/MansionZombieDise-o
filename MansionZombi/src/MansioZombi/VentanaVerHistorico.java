@@ -33,12 +33,11 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
             return;   // Todavía no hay partidas
         }
 
-        try (java.io.BufferedReader entrada = new java.io.BufferedReader(
-                new java.io.FileReader(archivo))) {
+        try (java.io.BufferedReader entrada = new java.io.BufferedReader(new java.io.FileReader(archivo))) {
             String linea;
-            while ((linea = entrada.readLine()) != null) {
-                if (filtro.equals("TODOS") || filtro.startsWith(linea.split(";")[0])) {
-                    modelo.addRow(linea.split(";"));
+            while ((linea = entrada.readLine()) != null) { //Mientras tenga una linea en el archivo (cada vuelta lee una linea y la guarda en la variable)
+                if (filtro.equals("TODOS") || filtro.startsWith(linea.split(";")[0])) { //VICTORIA o DERROTA son el indice 0 y lo parte cunado ve un ; para quedarte solo con el primer valor
+                    modelo.addRow(linea.split(";")); //Añade todos los valores y corta cada valor cuando aparece un ;
                 }
             }
         } catch (java.io.IOException e) {
