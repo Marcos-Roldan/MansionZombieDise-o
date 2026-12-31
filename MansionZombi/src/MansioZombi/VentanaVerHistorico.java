@@ -24,13 +24,13 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
     }
     
     private void cargarTabla() {
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable1.getModel();
-        modelo.setRowCount(0);   // vacía la tabla
-        String filtro = jComboBox1.getSelectedItem().toString();
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable1.getModel(); //Dame los datos de la tabla y tratalo como una tabla donde puedo añadir y borrar filas 
+        modelo.setRowCount(0);   // Vacía la tabla
+        String filtro = jComboBox1.getSelectedItem().toString(); //Mira que opcion ha elegido el usuario
 
         java.io.File archivo = new java.io.File("historico.txt");
         if (!archivo.exists()) {
-            return;   // todavía no hay partidas
+            return;   // Todavía no hay partidas
         }
 
         try (java.io.BufferedReader entrada = new java.io.BufferedReader(
