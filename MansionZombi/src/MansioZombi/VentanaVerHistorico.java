@@ -24,9 +24,9 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
     }
     
     private void cargarTabla() {
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) jTable1.getModel(); //Dame los datos de la tabla y tratalo como una tabla donde puedo añadir y borrar filas 
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblResultados.getModel(); //Dame los datos de la tabla y tratalo como una tabla donde puedo añadir y borrar filas 
         modelo.setRowCount(0);   // Vacía la tabla
-        String filtro = jComboBox1.getSelectedItem().toString(); //Mira que opcion ha elegido el usuario
+        String filtro = cbxEleccionDificultad.getSelectedItem().toString(); //Mira que opcion ha elegido el usuario
 
         java.io.File archivo = new java.io.File("historico.txt");
         if (!archivo.exists()) {
@@ -54,23 +54,23 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        lblFiltrarResultados = new javax.swing.JLabel();
+        cbxEleccionDificultad = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblResultados = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(700, 500));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setText("Filtrar resultados:");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 120, 20));
+        lblFiltrarResultados.setText("Filtrar resultados:");
+        getContentPane().add(lblFiltrarResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 120, 20));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODOS", "VICTORIAS", "DERROTAS" }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
-        getContentPane().add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, 115, -1));
+        cbxEleccionDificultad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "TODOS", "VICTORIAS", "DERROTAS" }));
+        cbxEleccionDificultad.addActionListener(this::cbxEleccionDificultadActionPerformed);
+        getContentPane().add(cbxEleccionDificultad, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, 115, -1));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblResultados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -86,16 +86,16 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblResultados);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 650, 330));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+    private void cbxEleccionDificultadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxEleccionDificultadActionPerformed
         cargarTabla(); //Filtra segun pone TODOS, DERROTA  o VICTORIA
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    }//GEN-LAST:event_cbxEleccionDificultadActionPerformed
 
     /**
      * @param args the command line arguments
@@ -135,9 +135,9 @@ public class VentanaVerHistorico extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JComboBox<String> cbxEleccionDificultad;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblFiltrarResultados;
+    private javax.swing.JTable tblResultados;
     // End of variables declaration//GEN-END:variables
 }

@@ -23,19 +23,19 @@ public class AccionesJugar extends javax.swing.JFrame {
     private Habitacion habitacion = new Habitacion(1);
 
     private void actualizarVentana() {
-        jTextField7.setText(String.valueOf(superviviente.getVidaActual()));
-        jTextField3.setText(String.valueOf(superviviente.getCantidadProtecciones()));
-        jTextField5.setText(String.valueOf(superviviente.getCantidadArmas()));
-        jTextField1.setText(superviviente.isTieneBotiquin() ? "SÍ" : "NO");
-        jTextField4.setText(String.valueOf(habitacion.getIntentosBusqueda()));
-        jTextField6.setText(String.valueOf(habitacion.getNumero()));
-        jTextField2.setText(String.valueOf(habitacion.getZombiesActivos()));
+        txtPV.setText(String.valueOf(superviviente.getVidaActual()));
+        txtProtecciones.setText(String.valueOf(superviviente.getCantidadProtecciones()));
+        txtArmas.setText(String.valueOf(superviviente.getCantidadArmas()));
+        txtBotiquin.setText(superviviente.isTieneBotiquin() ? "SÍ" : "NO");
+        txtIntentos.setText(String.valueOf(habitacion.getIntentosBusqueda()));
+        txtMaximoHabitaciones.setText(String.valueOf(habitacion.getNumero()));
+        txtNumeroZombies.setText(String.valueOf(habitacion.getZombiesActivos()));
 
         boolean sinZombies = habitacion.getZombiesActivos() == 0;
-        jButton1.setEnabled(!sinZombies);
-        jButton2.setEnabled(sinZombies && superviviente.isTieneBotiquin());
-        jButton3.setEnabled(sinZombies);
-        jButton4.setEnabled(sinZombies && habitacion.getIntentosBusqueda() > 0);
+        btnLuchar.setEnabled(!sinZombies);
+        btnCurarse.setEnabled(sinZombies && superviviente.isTieneBotiquin());
+        btnAvanzar.setEnabled(sinZombies);
+        btnBuscar.setEnabled(sinZombies && habitacion.getIntentosBusqueda() > 0);
     }
     
     public AccionesJugar() {
@@ -50,7 +50,7 @@ public class AccionesJugar extends javax.swing.JFrame {
     public AccionesJugar(int maxHabitaciones) { //AccionesJugar recibe el nivel de dificultad y lo guarda
         this(); 
         this.maxHabitaciones = maxHabitaciones;
-        jLabel1.setText("Habitación (MAX " + maxHabitaciones + "):"); //Pone el texto actualizado dependiendo del numero de habitaciones
+        lblMaximoHabitaciones.setText("Habitación (MAX " + maxHabitaciones + "):"); //Pone el texto actualizado dependiendo del numero de habitaciones
     }
 
     public void cargarPartida() {
@@ -72,7 +72,7 @@ public class AccionesJugar extends javax.swing.JFrame {
             superviviente.setTieneBotiquin(entrada.readBoolean());
             superviviente.setCantidadProtecciones(entrada.readInt());
 
-            jLabel1.setText("Habitación (MAX " + maxHabitaciones + "):");
+            lblMaximoHabitaciones.setText("Habitación (MAX " + maxHabitaciones + "):");
             actualizarVentana();
         } catch (java.io.IOException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido cargar la partida.");
@@ -104,25 +104,25 @@ public class AccionesJugar extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new PanelFondo("/Imagenes/fondo2.png");
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
-        jTextField6 = new javax.swing.JTextField();
-        jTextField7 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        lblMaximoHabitaciones = new javax.swing.JLabel();
+        lblProtecciones = new javax.swing.JLabel();
+        lblArmas = new javax.swing.JLabel();
+        lblBotiquin = new javax.swing.JLabel();
+        lbl_Intentos = new javax.swing.JLabel();
+        btnLuchar = new javax.swing.JButton();
+        txtBotiquin = new javax.swing.JTextField();
+        txtNumeroZombies = new javax.swing.JTextField();
+        txtProtecciones = new javax.swing.JTextField();
+        txtIntentos = new javax.swing.JTextField();
+        txtArmas = new javax.swing.JTextField();
+        txtMaximoHabitaciones = new javax.swing.JTextField();
+        txtPV = new javax.swing.JTextField();
+        lblNumeroZombies = new javax.swing.JLabel();
+        lblPV = new javax.swing.JLabel();
+        btnCurarse = new javax.swing.JButton();
+        btnAvanzar = new javax.swing.JButton();
+        btnBuscar = new javax.swing.JButton();
+        btnGuardar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(700, 500));
@@ -131,114 +131,114 @@ public class AccionesJugar extends javax.swing.JFrame {
         jPanel1.setPreferredSize(new java.awt.Dimension(700, 500));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Habitación (MAX 5):");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 10, 150, 30));
+        lblMaximoHabitaciones.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMaximoHabitaciones.setForeground(new java.awt.Color(255, 255, 255));
+        lblMaximoHabitaciones.setText("Habitación (MAX 5):");
+        jPanel1.add(lblMaximoHabitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 10, 150, 30));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Cantidad de protecciones:");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, 30));
+        lblProtecciones.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblProtecciones.setForeground(new java.awt.Color(255, 255, 255));
+        lblProtecciones.setText("Cantidad de protecciones:");
+        jPanel1.add(lblProtecciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, 30));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("Cantidad armas:");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 150, 30));
+        lblArmas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblArmas.setForeground(new java.awt.Color(255, 255, 255));
+        lblArmas.setText("Cantidad armas:");
+        jPanel1.add(lblArmas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 150, 30));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel4.setText("¿Botiquín?");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 150, 30));
+        lblBotiquin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblBotiquin.setForeground(new java.awt.Color(255, 255, 255));
+        lblBotiquin.setText("¿Botiquín?");
+        jPanel1.add(lblBotiquin, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 150, 30));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("Intentos:");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 120, 30));
+        lbl_Intentos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lbl_Intentos.setForeground(new java.awt.Color(255, 255, 255));
+        lbl_Intentos.setText("Intentos:");
+        jPanel1.add(lbl_Intentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 120, 30));
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton1.setText("Luchar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 180, 110, 30));
+        btnLuchar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnLuchar.setText("Luchar");
+        btnLuchar.addActionListener(this::btnLucharActionPerformed);
+        jPanel1.add(btnLuchar, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 180, 110, 30));
 
-        jTextField1.setEditable(false);
-        jTextField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField1.setText("NO");
-        jTextField1.setFocusable(false);
-        jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 220, 40, -1));
+        txtBotiquin.setEditable(false);
+        txtBotiquin.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtBotiquin.setText("NO");
+        txtBotiquin.setFocusable(false);
+        jPanel1.add(txtBotiquin, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 220, 40, -1));
 
-        jTextField2.setEditable(false);
-        jTextField2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField2.setText("1");
-        jTextField2.setFocusable(false);
-        jPanel1.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 80, 40, -1));
+        txtNumeroZombies.setEditable(false);
+        txtNumeroZombies.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtNumeroZombies.setText("1");
+        txtNumeroZombies.setFocusable(false);
+        jPanel1.add(txtNumeroZombies, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 80, 40, -1));
 
-        jTextField3.setEditable(false);
-        jTextField3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField3.setText("0");
-        jTextField3.setFocusable(false);
-        jPanel1.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, 40, -1));
+        txtProtecciones.setEditable(false);
+        txtProtecciones.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtProtecciones.setText("0");
+        txtProtecciones.setFocusable(false);
+        jPanel1.add(txtProtecciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, 40, -1));
 
-        jTextField4.setEditable(false);
-        jTextField4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField4.setText("3");
-        jTextField4.setFocusable(false);
-        jPanel1.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 290, 40, -1));
+        txtIntentos.setEditable(false);
+        txtIntentos.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtIntentos.setText("3");
+        txtIntentos.setFocusable(false);
+        jPanel1.add(txtIntentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 290, 40, -1));
 
-        jTextField5.setEditable(false);
-        jTextField5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField5.setText("0");
-        jTextField5.setFocusable(false);
-        jPanel1.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 150, 40, -1));
+        txtArmas.setEditable(false);
+        txtArmas.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtArmas.setText("0");
+        txtArmas.setFocusable(false);
+        jPanel1.add(txtArmas, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 150, 40, -1));
 
-        jTextField6.setEditable(false);
-        jTextField6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField6.setText("1");
-        jTextField6.setFocusable(false);
-        jPanel1.add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, 40, -1));
+        txtMaximoHabitaciones.setEditable(false);
+        txtMaximoHabitaciones.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtMaximoHabitaciones.setText("1");
+        txtMaximoHabitaciones.setFocusable(false);
+        jPanel1.add(txtMaximoHabitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, 40, -1));
 
-        jTextField7.setEditable(false);
-        jTextField7.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField7.setText("20");
-        jTextField7.setFocusable(false);
-        jPanel1.add(jTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 10, 40, -1));
+        txtPV.setEditable(false);
+        txtPV.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtPV.setText("20");
+        txtPV.setFocusable(false);
+        jPanel1.add(txtPV, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 10, 40, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("Zombies:");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 80, 130, 30));
+        lblNumeroZombies.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblNumeroZombies.setForeground(new java.awt.Color(255, 255, 255));
+        lblNumeroZombies.setText("Zombies:");
+        jPanel1.add(lblNumeroZombies, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 80, 130, 30));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("Puntos de vida:");
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 130, 30));
+        lblPV.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblPV.setForeground(new java.awt.Color(255, 255, 255));
+        lblPV.setText("Puntos de vida:");
+        jPanel1.add(lblPV, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 130, 30));
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton2.setText("Curarse");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 225, 110, 30));
+        btnCurarse.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnCurarse.setText("Curarse");
+        btnCurarse.addActionListener(this::btnCurarseActionPerformed);
+        jPanel1.add(btnCurarse, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 225, 110, 30));
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton3.setText("Avanzar");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 315, 110, 30));
+        btnAvanzar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnAvanzar.setText("Avanzar");
+        btnAvanzar.addActionListener(this::btnAvanzarActionPerformed);
+        jPanel1.add(btnAvanzar, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 315, 110, 30));
 
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton4.setText("Buscar");
-        jButton4.addActionListener(this::jButton4ActionPerformed);
-        jPanel1.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 270, 110, 30));
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+        jPanel1.add(btnBuscar, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 270, 110, 30));
 
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jButton5.setText("Guardar");
-        jButton5.addActionListener(this::jButton5ActionPerformed);
-        jPanel1.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 405, 110, 30));
+        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
+        jPanel1.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 405, 110, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-2, 1, -1, 500));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnLucharActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLucharActionPerformed
         new CombateBotonLuchar(this, superviviente, habitacion).setVisible(true);
         actualizarVentana();
 
@@ -250,9 +250,9 @@ public class AccionesJugar extends javax.swing.JFrame {
             guardarResultado("DERROTA");
             dispose();
         }
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnLucharActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         habitacion.reducirIntentos();
         int dado = Dado.lanzar(100);
         String mensaje;
@@ -291,14 +291,14 @@ public class AccionesJugar extends javax.swing.JFrame {
                 titulo,
                 JOptionPane.INFORMATION_MESSAGE);
         actualizarVentana();
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_btnBuscarActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnCurarseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCurarseActionPerformed
         superviviente.curar();
         actualizarVentana();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnCurarseActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnAvanzarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvanzarActionPerformed
         if (habitacion.getNumero() == maxHabitaciones) {
             JOptionPane.showMessageDialog(
                 this, 
@@ -311,9 +311,9 @@ public class AccionesJugar extends javax.swing.JFrame {
             habitacion = new Habitacion(habitacion.getNumero() + 1);
             actualizarVentana();
         }
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnAvanzarActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         try (java.io.DataOutputStream salida = new java.io.DataOutputStream(new java.io.FileOutputStream("partida.dat"))) {
             salida.writeInt(maxHabitaciones);   
             salida.writeInt(habitacion.getNumero());
@@ -327,7 +327,7 @@ public class AccionesJugar extends javax.swing.JFrame {
         } catch (java.io.IOException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido guardar la partida.");
         }
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -355,25 +355,25 @@ public class AccionesJugar extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
+    private javax.swing.JButton btnAvanzar;
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnCurarse;
+    private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnLuchar;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
+    private javax.swing.JLabel lblArmas;
+    private javax.swing.JLabel lblBotiquin;
+    private javax.swing.JLabel lblMaximoHabitaciones;
+    private javax.swing.JLabel lblNumeroZombies;
+    private javax.swing.JLabel lblPV;
+    private javax.swing.JLabel lblProtecciones;
+    private javax.swing.JLabel lbl_Intentos;
+    private javax.swing.JTextField txtArmas;
+    private javax.swing.JTextField txtBotiquin;
+    private javax.swing.JTextField txtIntentos;
+    private javax.swing.JTextField txtMaximoHabitaciones;
+    private javax.swing.JTextField txtNumeroZombies;
+    private javax.swing.JTextField txtPV;
+    private javax.swing.JTextField txtProtecciones;
     // End of variables declaration//GEN-END:variables
 }

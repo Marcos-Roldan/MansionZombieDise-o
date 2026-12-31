@@ -15,41 +15,41 @@ public class Portada extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new PanelFondo("/Imagenes/fondo.png");
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        btnJugar = new javax.swing.JButton();
+        btnCargarPartida = new javax.swing.JButton();
+        btnVerHistorico = new javax.swing.JButton();
+        cbxDificultadPartida = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setText("Jugar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, 170, 30));
+        btnJugar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnJugar.setText("Jugar");
+        btnJugar.addActionListener(this::btnJugarActionPerformed);
+        jPanel1.add(btnJugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 60, 170, 30));
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setText("Cargar Partida");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 130, 170, 30));
+        btnCargarPartida.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCargarPartida.setText("Cargar Partida");
+        btnCargarPartida.addActionListener(this::btnCargarPartidaActionPerformed);
+        jPanel1.add(btnCargarPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 130, 170, 30));
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton3.setText("Ver histórico");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
-        jPanel1.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 200, 170, 30));
+        btnVerHistorico.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnVerHistorico.setText("Ver histórico");
+        btnVerHistorico.addActionListener(this::btnVerHistoricoActionPerformed);
+        jPanel1.add(btnVerHistorico, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 200, 170, 30));
 
-        jComboBox1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FÁCIL", "MEDIO", "DIFÍCIL" }));
-        jPanel1.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 60, 130, 30));
+        cbxDificultadPartida.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        cbxDificultadPartida.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FÁCIL", "MEDIO", "DIFÍCIL" }));
+        jPanel1.add(cbxDificultadPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 60, 130, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 400));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnCargarPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarPartidaActionPerformed
             
         java.io.File archivo = new java.io.File("partida.dat");
 
@@ -64,16 +64,16 @@ public class Portada extends javax.swing.JFrame {
                 "Mansión Zombie v2 - Aviso carga",
                 JOptionPane.INFORMATION_MESSAGE);
         }
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnCargarPartidaActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnVerHistoricoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerHistoricoActionPerformed
         new VentanaVerHistorico(this, true).setVisible(true);
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnVerHistoricoActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnJugarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJugarActionPerformed
         int[] habitaciones = {5, 7, 10}; //Coge el nivel puesto por el usuario (el primero del array se asigna al primero del desplegable) y se lo pasa a AccionesJugar
-        new AccionesJugar(habitaciones[jComboBox1.getSelectedIndex()]).setVisible(true); 
-    }//GEN-LAST:event_jButton1ActionPerformed
+        new AccionesJugar(habitaciones[cbxDificultadPartida.getSelectedIndex()]).setVisible(true); 
+    }//GEN-LAST:event_btnJugarActionPerformed
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -98,10 +98,10 @@ public class Portada extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JButton btnCargarPartida;
+    private javax.swing.JButton btnJugar;
+    private javax.swing.JButton btnVerHistorico;
+    private javax.swing.JComboBox<String> cbxDificultadPartida;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
