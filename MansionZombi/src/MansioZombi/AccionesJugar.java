@@ -82,12 +82,13 @@ public class AccionesJugar extends javax.swing.JFrame {
     private void guardarResultado(String resultado) {
         String dificultad = maxHabitaciones == 5 ? "FÁCIL" : maxHabitaciones == 7 ? "MEDIO" : "DIFÍCIL";
 
-        try (java.io.PrintWriter salida = new java.io.PrintWriter(new java.io.FileWriter("historico.txt", true))) {
-            salida.println(resultado + ";" + dificultad + ";" + habitacion.getNumero() + ";"
-                    + superviviente.getVidaActual() + ";"
-                    + (superviviente.isTieneBotiquin() ? "Sí" : "No") + ";"
-                    + superviviente.getCantidadArmas() + ";"
-                    + superviviente.getCantidadProtecciones());
+        try (java.io.BufferedWriter salida = new java.io.BufferedWriter(new java.io.FileWriter("historico.txt", true))) {
+            salida.write(resultado + ";" + dificultad + ";" + habitacion.getNumero() + ";"
+                + superviviente.getVidaActual() + ";"
+                + (superviviente.isTieneBotiquin() ? "Sí" : "No") + ";"
+                + superviviente.getCantidadArmas() + ";"
+                + superviviente.getCantidadProtecciones());
+            salida.newLine();   // salto de línea
         } catch (java.io.IOException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "No se ha podido guardar el resultado.");
         }
