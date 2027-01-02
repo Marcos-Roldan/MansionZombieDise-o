@@ -33,7 +33,7 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         this.habitacion = habitacion;
         zombie = new Zombie(habitacion.getNumero()); //Un zombie nuevo, con la fuerza de la habitación en la que estas
         btnTerminar.setVisible(false);   
-        lbl_Icono.setVisible(false);    
+        lblIcono.setVisible(false);    
         txtAtaqueSuperviviente.setText("" + superviviente.getPuntosAtaque()); //Al ser .setText se pone "" para que lo que ponga sea 100% un String
         txtAtaqueZombie.setText("" + zombie.getPuntosAtaque());
         actualizarVida();
@@ -66,7 +66,7 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         jScrollPane1 = new javax.swing.JScrollPane();
         txaCombateSupervivienteZombie = new javax.swing.JTextArea();
         btnLuchar = new javax.swing.JButton();
-        lbl_Icono = new javax.swing.JLabel();
+        lblIcono = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -133,8 +133,8 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         btnLuchar.addActionListener(this::btnLucharActionPerformed);
         jPanel1.add(btnLuchar, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 35, 110, 30));
 
-        lbl_Icono.setForeground(new java.awt.Color(255, 255, 255));
-        jPanel1.add(lbl_Icono, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 280, 90, 100));
+        lblIcono.setForeground(new java.awt.Color(255, 255, 255));
+        jPanel1.add(lblIcono, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 280, 90, 100));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 700, 500));
 
@@ -159,13 +159,13 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
         if (!zombie.estaVivo() || superviviente.getVidaActual() == 0) {
             if (!zombie.estaVivo()) {
                 habitacion.reducirZombie();
-                lbl_Icono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/victoria.png")));
+                lblIcono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/victoria.png")));
             } else {
-                lbl_Icono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/derrota.png")));
+                lblIcono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/derrota.png")));
             }
             btnLuchar.setEnabled(false);   
             btnTerminar.setVisible(true);    
-            lbl_Icono.setVisible(true);
+            lblIcono.setVisible(true);
         }
     }//GEN-LAST:event_btnLucharActionPerformed
 
@@ -217,9 +217,9 @@ public class CombateBotonLuchar extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAtaqueSuperviviente;
     private javax.swing.JLabel lblAtaqueZombie;
+    private javax.swing.JLabel lblIcono;
     private javax.swing.JLabel lblPVSuperviviente;
     private javax.swing.JLabel lblPVZombie;
-    private javax.swing.JLabel lbl_Icono;
     private javax.swing.JTextArea txaCombateSupervivienteZombie;
     private javax.swing.JTextField txtAtaqueSuperviviente;
     private javax.swing.JTextField txtAtaqueZombie;

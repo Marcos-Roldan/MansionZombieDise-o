@@ -110,7 +110,7 @@ public class AccionesJugar extends javax.swing.JFrame {
         lblProtecciones = new javax.swing.JLabel();
         lblArmas = new javax.swing.JLabel();
         lblBotiquin = new javax.swing.JLabel();
-        lbl_Intentos = new javax.swing.JLabel();
+        lblIntentos = new javax.swing.JLabel();
         btnLuchar = new javax.swing.JButton();
         txtBotiquin = new javax.swing.JTextField();
         txtNumeroZombies = new javax.swing.JTextField();
@@ -152,10 +152,10 @@ public class AccionesJugar extends javax.swing.JFrame {
         lblBotiquin.setText("¿Botiquín?");
         jPanel1.add(lblBotiquin, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 150, 30));
 
-        lbl_Intentos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lbl_Intentos.setForeground(new java.awt.Color(255, 255, 255));
-        lbl_Intentos.setText("Intentos:");
-        jPanel1.add(lbl_Intentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 120, 30));
+        lblIntentos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblIntentos.setForeground(new java.awt.Color(255, 255, 255));
+        lblIntentos.setText("Intentos:");
+        jPanel1.add(lblIntentos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 120, 30));
 
         btnLuchar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnLuchar.setText("Luchar");
@@ -364,11 +364,11 @@ public class AccionesJugar extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblArmas;
     private javax.swing.JLabel lblBotiquin;
+    private javax.swing.JLabel lblIntentos;
     private javax.swing.JLabel lblMaximoHabitaciones;
     private javax.swing.JLabel lblNumeroZombies;
     private javax.swing.JLabel lblPV;
     private javax.swing.JLabel lblProtecciones;
-    private javax.swing.JLabel lbl_Intentos;
     private javax.swing.JTextField txtArmas;
     private javax.swing.JTextField txtBotiquin;
     private javax.swing.JTextField txtIntentos;
